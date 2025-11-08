@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Emergency Services Information Hub</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f8f9fa;
+      color: #333;
+    }
+    header {
+      background-color: #d32f2f;
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+    }
+    nav {
+      background-color: #b71c1c;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: white;
+      padding: 14px 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      background-color: #ff5252;
+    }
+    main {
+      padding: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    section {
+      margin-bottom: 40px;
+    }
+    section h2 {
+      color: #b71c1c;
+      margin-bottom: 10px;
+    }
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .feature-box {
+      flex: 1 1 calc(33.33% - 20px);
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      min-width: 250px;
+      transition: 0.3s;
+    }
+    .feature-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+    footer {
+      background-color: #d32f2f;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: 30px;
+    }
+    .emergency-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 15px;
+    }
+    .emergency-buttons a {
+      flex: 1 1 120px;
+      text-align: center;
+      padding: 12px;
+      background-color: #ff5252;
+      color: white;
+      font-weight: bold;
+      border-radius: 5px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .emergency-buttons a:hover {
+      background-color: #d32f2f;
+    }
+    
+    /* New CSS to center the registration section */
+    section#customer-registration {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Emergency Services Information Hub</h1>
+    <p>Your Centralized Access to Life-Saving Information</p>
+    <p id="greeting" style="margin-top: 10px; font-weight: bold;"></p>
+  </header>
+
+  <nav>
+    <a href="field project.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="services.html">Services</a>
+    <a href="contacts.html">Contacts</a>
+  </nav>
+
+  <main>
+    <!-- Introduction Section -->
+    <section>
+      <h2>Introduction</h2>
+      <p>
+        Emergency situations—such as natural disasters, medical crises, fire outbreaks, 
+        and criminal incidents—demand swift and informed action. 
+        Our platform provides a centralized hub for real-time access to critical data, 
+        verified contacts, nearby emergency services, and live alerts to ensure your safety.
+      </p>
+    </section>
+
+    <!-- Emergency Quick Buttons -->
+    <section>
+      <h2>Quick Emergency Contacts</h2>
+      <div class="emergency-buttons">
+        <a href="tel:100"> Police (100)</a>
+        <a href="tel:101"> Fire (101)</a>
+        <a href="tel:102"> Ambulance (102)</a>
+        <a href="tel:1091"> Women Helpline (1091)</a>
+        <a href="tel:108"> Emergency (108)</a>
+      </div>
+    </section>
+
+	<!--SCRIPT START HERE -->
+<!--GREETING MESSAGE-->
+ <script>
+   function updateGreeting() {
+    const greetingElement = document.getElementById('greeting');
+    const now = new Date();
+    const hours = now.getHours();
+    const minutes = now.getMinutes().toString().padStart(2, '0');
+
+    let greetingText;
+
+    if (hours >= 5 && hours < 12) {
+      greetingText = "Good Morning..!";
+    } else if (hours >= 12 && hours < 17) {
+      greetingText = "Good Afternoon..!";
+    } else if (hours >= 17 && hours < 21) {
+      greetingText = "Good Evening..!";
+    } else {
+      greetingText = "Good Night..!";
+    }
+    greetingElement.textContent = `${greetingText}! The current time is ${hours}:${minutes}.`;
+  }
+  updateGreeting();
+
+  setInterval(updateGreeting, 60000);
+</script>
+<!--SCRIPT ENDS HERE-->
+
+
+    <!-- Features Section -->
+    <section>
+      <h2>Key Features</h2>
+      <div class="features">
+        <div class="feature-box">
+          <h3><a href="location.html" style="text-decoration: none; color: inherit;">Location-Based Map</a></h3>
+          <p>Find the nearest hospitals, police stations, fire stations, and shelters instantly.</p>
+          <a href="location.html">Go to Location Page</a>
+        </div>
+        <div class="feature-box">
+          <h3><a href="live alerts.html" style="text-decoration: none; color: inherit;">Live Alerts</a></h3>
+          <p>Stay updated with disaster warnings, curfew alerts, and health advisories in real-time.</p>
+          <a href="live alerts.html">Go to Live Alert Page</a>
+        </div>
+        <div class="feature-box">
+          <h3><a href="first-aid.html" style="text-decoration: none; color: inherit;">First-Aid & Safety</a></h3>
+          <p>Access step-by-step first-aid guides and survival tips even without internet access.</p>
+          <a href="first-aid.html">Go to First Aid Page</a>
+        </div>
+        <div class="feature-box">
+          <h3><a href="one-click contacts.html" style="text-decoration: none; color: inherit;">One-Click Contacts</a></h3>
+          <p>Call emergency services with a single click for immediate help during crises.</p>
+          <a href="one-click contacts.html">Go to One-Click Contacts Page</a>
+        </div>
+        <div class="feature-box">
+          <h3><a href="resource-directory.html" style="text-decoration: none; color: inherit;">Resource Directory</a></h3>
+          <p>Get details of blood banks, NGOs, shelters, and ambulance services in your area.</p>
+          <a href="resource-directory.html">Go to Resource-Directory Page</a>
+        </div>
+        <div class="feature-box">
+          <h3><a href="multi-language.html" style="text-decoration: none; color: inherit;">Multi-Language Support</a></h3>
+          <p>Access emergency information in your preferred language to avoid confusion.</p>
+          <a href="multi-language.html">Go to Multi Language Page</a>
+        </div>
+      </div>
+    </section>
+
+<!-- Customer Registration Section with ID -->
+    <section id="customer-registration">
+      <h2>Customer Registration</h2>
+      <form id="registrationForm" style="max-width: 500px; width: 100%; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+        <label for="name">Full Name:</label><br>
+        <input type="text" id="name" required style="width: 100%; padding: 10px; margin-bottom: 10px;"><br>
+
+        <label for="email">Email:</label><br>
+        <input type="email" id="email" required style="width: 100%; padding: 10px; margin-bottom: 10px;"><br>
+
+        <label for="password">Password:</label><br>
+        <input type="password" id="password" required style="width: 100%; padding: 10px; margin-bottom: 10px;"><br>
+
+        <button type="submit" style="padding: 10px 20px; background-color: #b71c1c; color: white; border: none; border-radius: 5px; font-weight: bold;">Register</button>
+      </form>
+      <p id="registrationMessage" style="margin-top: 10px; font-weight: bold;"></p>
+    </section>
+
+  </main>
+
+  <footer>
+    &copy; 2025 Emergency Services Information Hub | Designed for Community Safety
+  </footer>
+
+  <script>
+    // Greeting Script
+    function updateGreeting() {
+      const greetingElement = document.getElementById('greeting');
+      const now = new Date();
+      const hours = now.getHours();
+      const minutes = now.getMinutes().toString().padStart(2, '0');
+
+      let greetingText;
+
+      if (hours >= 5 && hours < 12) {
+        greetingText = "Good Morning..!";
+      } else if (hours >= 12 && hours < 17) {
+        greetingText = "Good Afternoon..!";
+      } else if (hours >= 17 && hours < 21) {
+        greetingText = "Good Evening..!";
+      } else {
+        greetingText = "Good Night..!";
+      }
+      greetingElement.textContent = `${greetingText} The current time is ${hours}:${minutes}.`;
+    }
+    updateGreeting();
+    setInterval(updateGreeting, 60000);
+
+    // Registration form script
+    const form = document
+
+</body>
+</html>
